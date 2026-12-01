@@ -147,3 +147,7 @@ __pycache__/
 *.so
 .Python
 
+# trmnlp build & test report outputs
+_build/
+report/
+

@@ -1,0 +1,59 @@
+# ============================================================================
+# TRMNL Private Plugin Configuration (src/settings.yml)
+# ============================================================================
+---
+name: Kung Fu Panda Quotes
+description: Daily Kung Fu Panda movie quotes
+
+framework_version: latest
+
+strategy: polling
+refresh_interval: 1440
+polling_url: https://hossain-khan.github.io/trmnl-kung-fu-panda-quotes/api/random-quote-{{ theme }}.json
+polling_verb: get
+polling_headers: ""
+polling_body: ""
+static_data: ""
+
+no_screen_padding: 'no'
+dark_mode: 'no'
+
+custom_fields:
+  - keyname: kung_fu_panda_quotes
+    field_type: author_bio
+    name: Kung Fu Panda Quotes
+    category: entertainment,humor
+    description: |
+      Kung Fu Panda Quotes brings the wisdom, humor, and philosophy from all four Kung Fu Panda films directly to your TRMNL device.
+      <br><br>
+      <strong>Features:</strong><br>
+      - 58 curated quotes from all 4 Kung Fu Panda movies<br>
+      - 8 themed collections: Wisdom, Humor, Growth, Combat, Identity, Confidence, Iconic, Villainy<br>
+      - Movie poster displays optimized for e-ink<br>
+      - Daily automatic quote updates with 30-day repeat avoidance<br>
+      <br>
+      <strong>Setup:</strong><br>
+      1. Install or Fork this recipe<br>
+      2. Choose your preferred quote theme (or "All Themes" for variety)<br>
+      3. Polls for a fresh quote every 24 hours (1440 minutes)
+    github_url: https://github.com/hossain-khan/trmnl-kung-fu-panda-quotes
+    learn_more_url: https://hossain-khan.github.io/trmnl-kung-fu-panda-quotes
+    email_address: trmnl@hossain.dev
+
+  - keyname: theme
+    field_type: select
+    name: Quote Theme
+    optional: false
+    options:
+      - All Themes: all
+      - Wisdom: wisdom
+      - Humor: humor
+      - Growth: growth
+      - Combat: combat
+      - Identity: identity
+      - Confidence: confidence
+      - Iconic: iconic
+      - Villainy: villainy
+    default: all
+    description: Select which type of quotes you would like to see
+    help_text: Choose 'All Themes' for a mix of all quote types, or pick a specific theme

@@ -1,0 +1,16 @@
+<div class="layout">
+  {% if text and text != "" %}
+  <div class="grid grid--cols-3 portrait:grid--cols-1 lg:portrait:grid--cols-1 gap--large h--full">
+    <div class="col--span-1 col col--center h--full">
+      {% render "movie_poster", movie: movie, poster_kfp_1_bw: poster_kfp_1_bw, poster_kfp_2_bw: poster_kfp_2_bw, poster_kfp_3_bw: poster_kfp_3_bw, poster_kfp_4_bw: poster_kfp_4_bw, img_class: "h--full portrait:h--64 lg:portrait:h--96" %}
+    </div>
+    <div class="col--span-2 portrait:col--span-1 lg:portrait:col--span-1 col col--center">
+      {% render "quote_block", text: text, author: author, text_class: "title title--base md:title--large lg:title--xlarge", author_class: "description md:description--large lg:title--base" %}
+    </div>
+  </div>
+  {% else %}
+    {% render "error_state" %}
+  {% endif %}
+</div>
+
+{% render "title_bar", icon_kfp: icon_kfp, resolved_title: resolved_title, resolved_instance: resolved_instance %}

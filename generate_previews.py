@@ -25,7 +25,7 @@ import threading
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-TEMPLATES_DIR = ROOT / "templates"
+TEMPLATES_DIR = ROOT / "src"
 DEMO_DIR = ROOT / "assets" / "demo"
 
 LAYOUTS = [
@@ -71,68 +71,94 @@ PROFILES = [
 ]
 
 
-def load_captures(*paths: Path) -> dict[str, str]:
-    """Extract Liquid {% capture name %}...{% endcapture %} blocks."""
+def load_shared(path: Path) -> tuple[dict[str, str], dict[str, str]]:
+    """Extract {% capture %} variables and {% template %} partials from shared.liquid."""
+    content = path.read_text(encoding="utf-8")
     captures: dict[str, str] = {}
-    pattern = re.compile(
+    for name, body in re.findall(
         r"\{%-?\s*capture\s+(\w+)\s*-?%\}(.*?)\{%-?\s*endcapture\s*-?%\}",
+        content,
         re.DOTALL,
-    )
-    for path in paths:
-        content = path.read_text(encoding="utf-8")
-        for name, body in pattern.findall(content):
-            captures[name] = body.strip()
-    return captures
+    ):
+        captures[name] = body.strip()
 
-
-def render_liquid_template(template_text: str, context: dict[str, str]) -> str:
-    """Render the subset of Liquid used in this plugin's templates."""
-    out = re.sub(r"\{%\s*comment\s*%\}.*?\{%\s*endcomment\s*%\}", "", template_text, flags=re.DOTALL)
-
-    # Resolve {% if movie == "..." %} ... {% elsif ... %} {% endif %}
-    movie = context.get("movie", "")
-    movie_block = re.compile(
-        r'\{%\s*if\s+movie\s*==\s*"([^"]+)"\s*%\}(.*?)\{%\s*endif\s*%\}',
+    partials: dict[str, str] = {}
+    for name, body in re.findall(
+        r"\{%-?\s*template\s+(\w+)\s*-?%\}(.*?)\{%-?\s*endtemplate\s*-?%\}",
+        content,
         re.DOTALL,
-    )
+    ):
+        partials[name] = body.strip()
 
-    def eval_movie_block(match: re.Match[str]) -> str:
-        first_movie = match.group(1)
+    return captures, partials
+
+
+def eval_condition(expr: str, ctx: dict[str, str]) -> bool:
+    """Evaluate simple Liquid if/elsif conditions used in this plugin."""
+    expr = expr.strip()
+    if " and " in expr:
+        return all(eval_condition(part, ctx) for part in expr.split(" and "))
+    m_eq = re.match(r'^(\w+)\s*==\s*"([^"]*)"$', expr)
+    if m_eq:
+        return ctx.get(m_eq.group(1), "") == m_eq.group(2)
+    m_ne = re.match(r'^(\w+)\s*!=\s*"([^"]*)"$', expr)
+    if m_ne:
+        return ctx.get(m_ne.group(1), "") != m_ne.group(2)
+    return bool(ctx.get(expr, ""))
+
+
+def render_liquid(text: str, ctx: dict[str, str], partials: dict[str, str]) -> str:
+    """Render the subset of Liquid used in this plugin's templates and partials."""
+    out = re.sub(r"\{%\s*comment\s*%\}.*?\{%\s*endcomment\s*%\}", "", text, flags=re.DOTALL)
+
+    # Expand {% render "name", k: v, ... %}
+    def expand_render(match: re.Match[str]) -> str:
+        name = match.group(1)
+        args_str = match.group(2) or ""
+        local_ctx = dict(ctx)
+        for k, v in re.findall(r'(\w+)\s*:\s*("[^"]*"|\w+)', args_str):
+            if v.startswith('"'):
+                local_ctx[k] = v[1:-1]
+            else:
+                local_ctx[k] = ctx.get(v, "")
+        return render_liquid(partials.get(name, ""), local_ctx, partials)
+
+    out = re.sub(r'\{%\s*render\s+"(\w+)"(?:\s*,\s*(.*?))?\s*%\}', expand_render, out, flags=re.DOTALL)
+
+    # Resolve {% if ... %} ... {% elsif ... %} ... {% else %} ... {% endif %}
+    if_pattern = re.compile(r"\{%\s*if\s+(.*?)\s*%\}(.*?)\{%\s*endif\s*%\}", re.DOTALL)
+
+    def eval_if(match: re.Match[str]) -> str:
+        first_cond = match.group(1)
         rest = match.group(2)
-        parts = re.split(r'\{%\s*elsif\s+movie\s*==\s*"([^"]+)"\s*%\}', rest)
-        # parts = [first_body, movie2, body2, movie3, body3, ...]
-        candidates = [(first_movie, parts[0])]
+        parts = re.split(r"\{%\s*(elsif\s+.*?|else)\s*%\}", rest)
+        branches: list[tuple[str | None, str]] = [(first_cond, parts[0])]
         for i in range(1, len(parts) - 1, 2):
-            candidates.append((parts[i], parts[i + 1]))
-        for candidate, body in candidates:
-            if candidate == movie:
+            tag = parts[i].strip()
+            cond = None if tag == "else" else tag[len("elsif"):].strip()
+            branches.append((cond, parts[i + 1]))
+        for cond, body in branches:
+            if cond is None or eval_condition(cond, ctx):
                 return body.strip()
         return ""
 
-    out = movie_block.sub(eval_movie_block, out)
+    out = if_pattern.sub(eval_if, out)
 
-    theme = context.get("theme", "")
-    theme_block = re.compile(
-        r'\{%\s*if\s+theme\s+and\s+theme\s*!=\s*"all"\s*%\}(.*?)\{%\s*endif\s*%\}',
-        re.DOTALL,
-    )
-    if theme and theme.lower() != "all":
-        out = theme_block.sub(lambda m: m.group(1), out)
-    else:
-        out = theme_block.sub("", out)
+    # Replace {{ var | default: '...' }} and {{ var }}
+    def replace_expr(match: re.Match[str]) -> str:
+        expr = match.group(1).strip()
+        if "|" in expr:
+            var_part, filter_part = [p.strip() for p in expr.split("|", 1)]
+            val = ctx.get(var_part, "")
+            m_def = re.match(r"^default:\s*['\"]([^'\"]*)['\"]$", filter_part)
+            if m_def:
+                return val if val else m_def.group(1)
+            if filter_part == "capitalize":
+                return val.capitalize()
+            return val
+        return ctx.get(expr, "")
 
-    out = re.sub(r"\{\{\s*theme\s*\|\s*capitalize\s*\}\}", theme.capitalize(), out)
-    out = re.sub(
-        r"\{\{\s*trmnl\.plugin_settings\.instance_name\s*\}\}",
-        context.get("instance_name", "Kung Fu Panda Quotes"),
-        out,
-    )
-
-    def replace_var(match: re.Match[str]) -> str:
-        key = match.group(1).strip()
-        return context.get(key, "")
-
-    return re.sub(r"\{\{\s*([a-zA-Z0-9_]+)\s*\}\}", replace_var, out)
+    return re.sub(r"\{\{\s*(.*?)\s*\}\}", replace_expr, out)
 
 
 def build_html(
@@ -207,17 +233,16 @@ def main() -> int:
     quote_path = ROOT / "api" / "random-quote-all.json"
     quote = json.loads(quote_path.read_text(encoding="utf-8"))
 
-    captures = load_captures(
-        TEMPLATES_DIR / "shared.liquid",
-        TEMPLATES_DIR / "shared-posters.liquid",
-    )
+    captures, partials = load_shared(TEMPLATES_DIR / "shared.liquid")
+    theme = quote.get("theme", "")
     context = {
         **captures,
         "text": quote["text"],
         "author": quote["author"],
         "movie": quote["movie"],
-        "theme": quote["theme"],
-        "instance_name": "Kung Fu Panda Quotes",
+        "theme": theme,
+        "resolved_title": "Kung Fu Panda Quotes",
+        "resolved_instance": theme.capitalize() if theme and theme.lower() != "all" else "",
     }
 
     DEMO_DIR.mkdir(parents=True, exist_ok=True)
@@ -236,7 +261,7 @@ def main() -> int:
                 vw, vh = profile["viewport"]
                 for layout_slug, template_file, view_class, mashup_class in LAYOUTS:
                     template_text = (TEMPLATES_DIR / template_file).read_text(encoding="utf-8")
-                    rendered = render_liquid_template(template_text, context)
+                    rendered = render_liquid(template_text, context, partials)
                     html = build_html(
                         rendered,
                         view_class,
