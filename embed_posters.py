@@ -9,7 +9,7 @@ Usage:
     python3 embed_posters.py
 
 Output:
-    Updates templates/shared-posters.liquid with inline base64-encoded images
+    Updates src/shared-posters.liquid with inline base64-encoded images
 """
 
 import os
@@ -23,7 +23,7 @@ def embed_posters():
     # Paths
     project_root = Path(__file__).parent
     poster_dir = project_root / 'assets' / 'posters-small'
-    shared_file = project_root / 'templates' / 'shared-posters.liquid'
+    shared_file = project_root / 'src' / 'shared.liquid'
     
     # Define posters to embed (in order)
     poster_files = [

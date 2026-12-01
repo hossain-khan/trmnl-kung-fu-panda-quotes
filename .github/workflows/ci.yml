@@ -47,25 +47,19 @@ jobs:
                   print(f"✗ {filename} validation failed: {e}")
                   sys.exit(1)
           
-          # Validate configuration files
-          validate_yaml_syntax('settings.yml')
-          validate_yaml_syntax('custom-fields.yml')
+          # Validate configuration file
+          validate_yaml_syntax('src/settings.yml')
           
-          # Check settings.yml has required content
-          with open('settings.yml', 'r', encoding='utf-8') as f:
+          # Check src/settings.yml has required content
+          with open('src/settings.yml', 'r', encoding='utf-8') as f:
               settings_content = f.read()
               if 'strategy: polling' not in settings_content:
-                  raise ValueError("settings.yml missing 'strategy: polling'")
-              print("✓ settings.yml has required strategy")
-          
-          # Check custom-fields.yml has author_bio
-          with open('custom-fields.yml', 'r', encoding='utf-8') as f:
-              custom_fields_content = f.read()
-              if 'author_bio' not in custom_fields_content:
-                  raise ValueError("custom-fields.yml missing 'author_bio' field")
-              if 'github_url' not in custom_fields_content:
-                  raise ValueError("custom-fields.yml missing 'github_url'")
-              print("✓ custom-fields.yml has required author_bio configuration")
+                  raise ValueError("src/settings.yml missing 'strategy: polling'")
+              if 'author_bio' not in settings_content:
+                  raise ValueError("src/settings.yml missing 'author_bio' field")
+              if 'github_url' not in settings_content:
+                  raise ValueError("src/settings.yml missing 'github_url'")
+              print("✓ src/settings.yml has required strategy and author_bio configuration")
           
           print("✓ YAML configuration validation passed!")
           EOF

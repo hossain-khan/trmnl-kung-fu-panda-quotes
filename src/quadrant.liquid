@@ -1,0 +1,11 @@
+<div class="layout">
+  {% if text and text != "" %}
+  <div class="flex flex--col flex--center h--full">
+    {% render "quote_block", text: text, author: author, text_class: "description md:description--base lg:title--small", author_class: "description lg:description--large" %}
+  </div>
+  {% else %}
+    {% render "error_state" %}
+  {% endif %}
+</div>
+
+{% render "title_bar", icon_kfp: icon_kfp, resolved_title: resolved_title, resolved_instance: resolved_instance %}
