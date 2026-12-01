@@ -130,6 +130,12 @@ trmnl-kung-fu-panda-quotes/
   - Usage: `python3 embed_posters.py`
   - Run this when poster images are updated
 
+- **generate_previews.py**: Python script to render layout preview snapshots
+  - Renders all 4 templates (`full`, `half_horizontal`, `half_vertical`, `quadrant`) across 4 device/orientation profiles (OG landscape, OG portrait, TRMNL-X landscape, TRMNL-X portrait) using TRMNL Framework v2 and `playwright-cli`
+  - Outputs 16 PNGs in `assets/demo/` (`preview-*.png`, `preview-og-portrait-*.png`, `preview-trmnl-x-landscape-*.png`, `preview-trmnl-x-portrait-*.png`)
+  - Usage: `python3 generate_previews.py`
+  - **REQUIRED**: Re-run this whenever any layout in `templates/` changes and inspect the generated PNGs for visual regressions
+
 - **full.liquid**: 
   - 2-column grid: poster image (left), quote text (right)
   - Conditional poster selection based on `movie` field
@@ -888,6 +894,7 @@ Critical scenarios to test for any TRMNL plugin:
 
 ### Manual Testing Checklist
 
+- [ ] **Re-generate layout previews**: Whenever any `templates/*.liquid` layout changes, run `python3 generate_previews.py` to refresh all 16 snapshots in `assets/demo/` and inspect them for visual regressions
 - [ ] Test in TRMNL Markup Editor for all device sizes (sm, md, lg)
 - [ ] Verify each layout (full, half_horizontal, half_vertical, quadrant)
 - [ ] Test with minimal data (edge case)
