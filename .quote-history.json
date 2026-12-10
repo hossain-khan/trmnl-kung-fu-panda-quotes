@@ -1,12 +1,12 @@
 {
   "quotes": [
     {
-      "id": 16,
-      "text": "The dead exist in the past, and I must tend to the future.",
+      "id": 14,
+      "text": "Happiness must be taken, and I will take mine.",
       "author": "Lord Shen",
       "movie": "Kung Fu Panda 2",
       "theme": "Villainy",
-      "selected_on": "2026-12-08T06:01:10.044708Z"
+      "selected_on": "2026-12-10T06:01:24.889980Z"
     },
     {
       "id": 29,
@@ -14,79 +14,7 @@
       "author": "Mr. Ping",
       "movie": "Kung Fu Panda",
       "theme": "Wisdom",
-      "selected_on": "2026-12-08T06:01:10.045053Z"
-    },
-    {
-      "id": 30,
-      "text": "There's no charge for awesomeness... or attractiveness.",
-      "author": "Po",
-      "movie": "Kung Fu Panda",
-      "theme": "Humor",
-      "selected_on": "2026-12-09T06:01:20.203158Z"
-    },
-    {
-      "id": 15,
-      "text": "The real warrior never quits.",
-      "author": "Po",
-      "movie": "Kung Fu Panda",
-      "theme": "Combat",
-      "selected_on": "2026-12-09T06:01:20.204204Z"
-    },
-    {
-      "id": 56,
-      "text": "You are ready. I've never been more sure of anything.",
-      "author": "Po",
-      "movie": "Kung Fu Panda 4",
-      "theme": "Confidence",
-      "selected_on": "2026-12-09T06:01:20.204782Z"
-    },
-    {
-      "id": 5,
-      "text": "If you only do what you can do, you will never be more than you are now.",
-      "author": "Master Shifu",
-      "movie": "Kung Fu Panda 3",
-      "theme": "Growth",
-      "selected_on": "2026-12-09T06:01:20.205423Z"
-    },
-    {
-      "id": 44,
-      "text": "Now, who wants to do the right thing for the wrong reasons?",
-      "author": "Zhen",
-      "movie": "Kung Fu Panda 4",
-      "theme": "Humor",
-      "selected_on": "2026-12-09T06:01:20.206011Z"
-    },
-    {
-      "id": 19,
-      "text": "I am the Dragon Warrior!",
-      "author": "Po",
-      "movie": "Kung Fu Panda",
-      "theme": "Iconic",
-      "selected_on": "2026-12-09T06:01:20.206598Z"
-    },
-    {
-      "id": 53,
-      "text": "I too came from humble beginnings.",
-      "author": "The Chameleon",
-      "movie": "Kung Fu Panda 4",
-      "theme": "Identity",
-      "selected_on": "2026-12-09T06:01:20.207349Z"
-    },
-    {
-      "id": 14,
-      "text": "Happiness must be taken, and I will take mine.",
-      "author": "Lord Shen",
-      "movie": "Kung Fu Panda 2",
-      "theme": "Villainy",
-      "selected_on": "2026-12-09T06:01:20.207926Z"
-    },
-    {
-      "id": 42,
-      "text": "Sometimes we do the wrong things for the good reasons.",
-      "author": "Mr. Ping",
-      "movie": "Kung Fu Panda 3",
-      "theme": "Wisdom",
-      "selected_on": "2026-12-09T06:01:20.208528Z"
+      "selected_on": "2026-12-10T06:01:24.890356Z"
     }
   ]
 }
