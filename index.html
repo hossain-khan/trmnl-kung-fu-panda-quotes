@@ -390,7 +390,7 @@
 
             .preview-grid {
                 display: grid;
-                grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+                grid-template-columns: repeat(2, minmax(0, 1fr));
                 gap: 1.25rem;
             }
 
@@ -413,12 +413,12 @@
                 display: grid;
                 place-items: center;
                 aspect-ratio: 16 / 10;
+                overflow: hidden;
             }
 
             .preview-frame img {
-                max-block-size: 100%;
-                inline-size: auto;
-                max-inline-size: 100%;
+                inline-size: 100%;
+                block-size: 100%;
                 object-fit: contain;
             }
 
@@ -488,9 +488,17 @@
                 border-color: var(--accent-color);
             }
 
+            .copy-btn--compact {
+                font-size: 0.8rem;
+                min-block-size: 1.85rem;
+                padding-block: 0.25rem;
+                padding-inline: 0.6rem;
+                flex-shrink: 0;
+            }
+
             .theme-list {
                 display: grid;
-                grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
                 gap: 0.6rem;
                 list-style: none;
                 padding-inline-start: 0;
@@ -509,9 +517,21 @@
                 font-size: 0.9rem;
             }
 
+            .theme-list .theme-name {
+                font-weight: 500;
+                color: var(--text-primary);
+            }
+
+            .theme-list .theme-actions {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
+
             .theme-list a {
                 font-family: var(--font-mono);
                 font-size: 0.82rem;
+                white-space: nowrap;
             }
 
             .install-cta {
@@ -623,7 +643,8 @@
                     text-align: center;
                 }
 
-                .quote-container {
+                .quote-container,
+                .preview-grid {
                     grid-template-columns: 1fr;
                 }
 
@@ -777,15 +798,69 @@
                     <div class="endpoint-group">
                         <p class="endpoint-label">Available Theme Endpoints</p>
                         <ul class="theme-list">
-                            <li><span>All Themes</span> <a href="api/random-quote-all.json">random-quote-all.json</a></li>
-                            <li><span>Wisdom</span> <a href="api/random-quote-wisdom.json">random-quote-wisdom.json</a></li>
-                            <li><span>Humor</span> <a href="api/random-quote-humor.json">random-quote-humor.json</a></li>
-                            <li><span>Growth</span> <a href="api/random-quote-growth.json">random-quote-growth.json</a></li>
-                            <li><span>Combat</span> <a href="api/random-quote-combat.json">random-quote-combat.json</a></li>
-                            <li><span>Identity</span> <a href="api/random-quote-identity.json">random-quote-identity.json</a></li>
-                            <li><span>Confidence</span> <a href="api/random-quote-confidence.json">random-quote-confidence.json</a></li>
-                            <li><span>Iconic</span> <a href="api/random-quote-iconic.json">random-quote-iconic.json</a></li>
-                            <li><span>Villainy</span> <a href="api/random-quote-villainy.json">random-quote-villainy.json</a></li>
+                            <li>
+                                <span class="theme-name">All Themes</span>
+                                <span class="theme-actions">
+                                    <a href="api/random-quote-all.json">random-quote-all.json</a>
+                                    <button type="button" class="copy-btn copy-btn--compact" data-copy-path="api/random-quote-all.json" aria-label="Copy All Themes endpoint URL">Copy</button>
+                                </span>
+                            </li>
+                            <li>
+                                <span class="theme-name">Wisdom</span>
+                                <span class="theme-actions">
+                                    <a href="api/random-quote-wisdom.json">random-quote-wisdom.json</a>
+                                    <button type="button" class="copy-btn copy-btn--compact" data-copy-path="api/random-quote-wisdom.json" aria-label="Copy Wisdom endpoint URL">Copy</button>
+                                </span>
+                            </li>
+                            <li>
+                                <span class="theme-name">Humor</span>
+                                <span class="theme-actions">
+                                    <a href="api/random-quote-humor.json">random-quote-humor.json</a>
+                                    <button type="button" class="copy-btn copy-btn--compact" data-copy-path="api/random-quote-humor.json" aria-label="Copy Humor endpoint URL">Copy</button>
+                                </span>
+                            </li>
+                            <li>
+                                <span class="theme-name">Growth</span>
+                                <span class="theme-actions">
+                                    <a href="api/random-quote-growth.json">random-quote-growth.json</a>
+                                    <button type="button" class="copy-btn copy-btn--compact" data-copy-path="api/random-quote-growth.json" aria-label="Copy Growth endpoint URL">Copy</button>
+                                </span>
+                            </li>
+                            <li>
+                                <span class="theme-name">Combat</span>
+                                <span class="theme-actions">
+                                    <a href="api/random-quote-combat.json">random-quote-combat.json</a>
+                                    <button type="button" class="copy-btn copy-btn--compact" data-copy-path="api/random-quote-combat.json" aria-label="Copy Combat endpoint URL">Copy</button>
+                                </span>
+                            </li>
+                            <li>
+                                <span class="theme-name">Identity</span>
+                                <span class="theme-actions">
+                                    <a href="api/random-quote-identity.json">random-quote-identity.json</a>
+                                    <button type="button" class="copy-btn copy-btn--compact" data-copy-path="api/random-quote-identity.json" aria-label="Copy Identity endpoint URL">Copy</button>
+                                </span>
+                            </li>
+                            <li>
+                                <span class="theme-name">Confidence</span>
+                                <span class="theme-actions">
+                                    <a href="api/random-quote-confidence.json">random-quote-confidence.json</a>
+                                    <button type="button" class="copy-btn copy-btn--compact" data-copy-path="api/random-quote-confidence.json" aria-label="Copy Confidence endpoint URL">Copy</button>
+                                </span>
+                            </li>
+                            <li>
+                                <span class="theme-name">Iconic</span>
+                                <span class="theme-actions">
+                                    <a href="api/random-quote-iconic.json">random-quote-iconic.json</a>
+                                    <button type="button" class="copy-btn copy-btn--compact" data-copy-path="api/random-quote-iconic.json" aria-label="Copy Iconic endpoint URL">Copy</button>
+                                </span>
+                            </li>
+                            <li>
+                                <span class="theme-name">Villainy</span>
+                                <span class="theme-actions">
+                                    <a href="api/random-quote-villainy.json">random-quote-villainy.json</a>
+                                    <button type="button" class="copy-btn copy-btn--compact" data-copy-path="api/random-quote-villainy.json" aria-label="Copy Villainy endpoint URL">Copy</button>
+                                </span>
+                            </li>
                         </ul>
                     </div>
                     <p id="copy-status" class="visually-hidden" aria-live="polite"></p>
@@ -861,16 +936,25 @@
 
         const copyStatus = document.getElementById('copy-status');
         document.querySelectorAll('.copy-btn').forEach((button) => {
+            const originalLabel = button.textContent;
+            let resetTimer;
+
             button.addEventListener('click', async () => {
-                const target = document.getElementById(button.dataset.copyTarget);
-                if (!target) return;
+                let textToCopy = '';
+                if (button.dataset.copyTarget) {
+                    const target = document.getElementById(button.dataset.copyTarget);
+                    textToCopy = target ? target.textContent : '';
+                } else if (button.dataset.copyPath) {
+                    textToCopy = baseUrl + button.dataset.copyPath;
+                }
+                if (!textToCopy) return;
 
                 try {
-                    await navigator.clipboard.writeText(target.textContent);
-                    const originalLabel = button.textContent;
+                    await navigator.clipboard.writeText(textToCopy);
                     button.textContent = 'Copied';
                     copyStatus.textContent = 'Copied URL to clipboard.';
-                    window.setTimeout(() => {
+                    window.clearTimeout(resetTimer);
+                    resetTimer = window.setTimeout(() => {
                         button.textContent = originalLabel;
                     }, 1800);
                 } catch {
