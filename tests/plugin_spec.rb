@@ -13,8 +13,8 @@ RSpec.describe 'Kung Fu Panda Quotes' do
 
   let(:mocks) do
     Dir[File.expand_path('../api/random-quote-*.json', __dir__)].each_with_object({}) do |path, acc|
-      filename = File.basename(path)
-      acc["https://hossain-khan.github.io/trmnl-kung-fu-panda-quotes/api/#{filename}"] = {
+      theme = File.basename(path).delete_prefix('random-quote-').delete_suffix('.json')
+      acc[%r{\Ahttps://api\.trmnl\.us/kfp/v1/quote\?theme=#{Regexp.escape(theme)}(?:&|\z)}] = {
         json: JSON.parse(File.read(path))
       }
     end
@@ -50,7 +50,7 @@ RSpec.describe 'Kung Fu Panda Quotes' do
       let(:normalized_text) { longest_quote['text'].gsub(/\s+/, ' ') }
       let(:worst_case_mocks) do
         {
-          'https://hossain-khan.github.io/trmnl-kung-fu-panda-quotes/api/random-quote-all.json' => {
+          %r{\Ahttps://api\.trmnl\.us/kfp/v1/quote\?theme=all(?:&|\z)} => {
             json: longest_quote
           }
         }
@@ -88,7 +88,7 @@ RSpec.describe 'Kung Fu Panda Quotes' do
           %w[full half_horizontal half_vertical quadrant].each do |view|
             it "renders #{variant[:movie]} on #{device} (#{view})" do
               variant_mocks = {
-                'https://hossain-khan.github.io/trmnl-kung-fu-panda-quotes/api/random-quote-all.json' => {
+                %r{\Ahttps://api\.trmnl\.us/kfp/v1/quote\?theme=all(?:&|\z)} => {
                   json: sample_quote.merge(
                     'movie' => variant[:movie],
                     'author' => variant[:author],

@@ -9,7 +9,7 @@ framework_version: latest
 
 strategy: polling
 refresh_interval: 1440
-polling_url: https://hossain-khan.github.io/trmnl-kung-fu-panda-quotes/api/random-quote-{{ theme }}.json
+polling_url: https://api.trmnl.us/kfp/v1/quote?theme={{ theme }}&tz={{ trmnl.user.utc_offset }}
 polling_verb: get
 polling_headers: ""
 polling_body: ""
