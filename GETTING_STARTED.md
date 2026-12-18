@@ -30,12 +30,12 @@ This guide will walk you through setting up the Kung Fu Panda Quotes plugin for 
 3. Click **Save**
 4. Wait 1-2 minutes for deployment
 
-Your quotes will be available at:
+Your quotes are served by `trmnl-proxy-gateway` at:
 ```
-https://YOUR_GITHUB_USERNAME.github.io/trmnl-kung-fu-panda-quotes/api/random-quote-all.json
+https://api.trmnl.us/kfp/v1/quote?theme=all
 ```
 
-> **Note**: Replace `YOUR_GITHUB_USERNAME` with your actual GitHub username.
+> **Note**: If you self-host static JSON files on GitHub Pages instead, you can still run `python3 generate_random_quote.py` to generate `api/random-quote-*.json`.
 
 ### Step 3: Generate Quote Files
 
@@ -64,7 +64,7 @@ git push
 2. Go to **Plugins** → **Add Plugin** → **Custom Plugin**
 3. Configure:
    - **Strategy**: Polling
-   - **URL**: `https://YOUR_GITHUB_USERNAME.github.io/trmnl-kung-fu-panda-quotes/api/random-quote-##{{ theme }}.json`
+   - **URL**: `https://api.trmnl.us/kfp/v1/quote?theme={{ theme }}&tz={{ trmnl.user.utc_offset }}`
    - **Refresh**: 1440 minutes (24 hours)
 4. Select your preferred layouts (Full, Half Horizontal, Half Vertical, Quadrant)
 5. Choose your **Quote Theme** from the dropdown
@@ -198,16 +198,14 @@ Test quote history tracking:
 python3 test_quote_history.py
 ```
 
-### Testing in Browser
+### Testing API Endpoints
 
-After pushing to GitHub, test your endpoints:
+Test the live gateway endpoints in your browser or with `curl`:
 ```
-https://YOUR_GITHUB_USERNAME.github.io/trmnl-kung-fu-panda-quotes/api/random-quote-all.json
-https://YOUR_GITHUB_USERNAME.github.io/trmnl-kung-fu-panda-quotes/api/random-quote-wisdom.json
-https://YOUR_GITHUB_USERNAME.github.io/trmnl-kung-fu-panda-quotes/api/random-quote-humor.json
+https://api.trmnl.us/kfp/v1/quote?theme=all
+https://api.trmnl.us/kfp/v1/quote?theme=wisdom
+https://api.trmnl.us/kfp/v1/quote?theme=humor
 ```
-
-> **Note**: Replace `YOUR_GITHUB_USERNAME` with your actual GitHub username.
 
 ### TRMNL Markup Editor Testing
 

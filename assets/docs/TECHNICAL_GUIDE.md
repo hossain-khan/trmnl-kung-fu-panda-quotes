@@ -71,9 +71,9 @@ quotes.json (master) → generate_random_quote.py → 9 theme-specific JSON file
    ```
 
 5. **Update settings.yml**
-   Replace `YOUR_GITHUB_USERNAME` in `settings.yml` with your actual GitHub username:
+   Replace the polling URL in `src/settings.yml` with the gateway endpoint (or your self-hosted URL):
    ```yaml
-   polling_url: https://YOUR_GITHUB_USERNAME.github.io/trmnl-kung-fu-panda-quotes/api/random-quote-##{{ theme }}.json
+   polling_url: https://api.trmnl.us/kfp/v1/quote?theme={{ theme }}&tz={{ trmnl.user.utc_offset }}
    ```
    
    **Note**: The `##{{ theme }}` variable is automatically replaced by TRMNL based on the user's theme selection.
@@ -449,7 +449,7 @@ All templates use [TRMNL Framework v2](https://usetrmnl.com/framework) utilities
 - [ ] **GitHub Pages**
   ```bash
   # After pushing to GitHub, test endpoints
-  curl https://YOUR_GITHUB_USERNAME.github.io/trmnl-kung-fu-panda-quotes/api/random-quote-all.json
+  curl "https://api.trmnl.us/kfp/v1/quote?theme=all"
   ```
 
 - [ ] **TRMNL Integration**
@@ -512,7 +512,7 @@ Configure TRMNL plugin behavior:
 ```yaml
 name: "Kung Fu Panda Quotes"
 strategy: "polling"
-polling_url: "https://hossain-khan.github.io/trmnl-kung-fu-panda-quotes/api/random-quote-##{{ theme }}.json"
+polling_url: "https://api.trmnl.us/kfp/v1/quote?theme={{ theme }}&tz={{ trmnl.user.utc_offset }}"
 refresh_interval: 1440  # minutes (24 hours)
 layouts:
   - full

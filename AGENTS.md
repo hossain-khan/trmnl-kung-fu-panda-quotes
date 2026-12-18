@@ -70,7 +70,7 @@ Generates `_build/full.png`, `_build/half_horizontal.png`, `_build/half_vertical
 - **Marketplace Assets & Bio**: Ensure `512×512` `assets/icon.svg` + `assets/icon.png` are present and `author_bio.description` in `src/settings.yml` includes clear usage and scheduling/refresh tips.
 
 ### Project-Specific Scripts
-- **`generate_random_quote.py`**: Generates daily quote JSONs into `api/random-quote-*.json` from `quotes.json` (with 30-day repeat avoidance).
+- **`generate_random_quote.py`**: Legacy local generator for `api/random-quote-*.json` from `quotes.json` (live plugin polling now uses `https://api.trmnl.us/kfp/v1/quote` via `trmnl-proxy-gateway`).
 - **`embed_posters.py`**: Re-encodes poster images from `assets/posters-small/` into `src/shared-posters.liquid` (do NOT edit `src/shared-posters.liquid` manually).
 - **`generate_previews.py`**: Whenever any `src/*.liquid` layout changes, run `python3 generate_previews.py` to refresh all 16 snapshots in `assets/demo/` and inspect them for visual regressions.
 
