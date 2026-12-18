@@ -17,10 +17,9 @@ Your Kung Fu Panda Quotes plugin now supports **theme-based filtering** using TR
    - Run without arguments: generates all theme files
    - Run with theme argument: `python3 generate_random_quote.py wisdom`
 
-3. **[settings.yml](settings.yml)** - Dynamic polling URL:
-   - Uses: `api/random-quote-##{{ theme }}.json`
-   - TRMNL automatically substitutes `##{{ theme }}` with the user's selection
-   - Generates theme-specific files: `random-quote-all.json`, `random-quote-wisdom.json`, etc.
+3. **[src/settings.yml](../../src/settings.yml)** - Dynamic polling URL:
+   - Uses: `https://api.trmnl.us/kfp/v1/quote?theme={{ theme }}&tz={{ trmnl.user.utc_offset }}`
+   - TRMNL automatically substitutes `{{ theme }}` with the user's selection and `{{ trmnl.user.utc_offset }}` for local midnight rollover.
 
 ### Generated Files:
 ```
@@ -46,13 +45,13 @@ api/
    - Saves configuration
 
 2. **TRMNL constructs polling URL**:
-   - Takes template: `https://hossain-khan.github.io/trmnl-kung-fu-panda-quotes/api/random-quote-##{{ theme }}.json`
-   - Replaces `##{{ theme }}` with user's selection: `wisdom`
-   - Final URL: `https://hossain-khan.github.io/trmnl-kung-fu-panda-quotes/api/random-quote-wisdom.json`
+   - Takes template: `https://api.trmnl.us/kfp/v1/quote?theme={{ theme }}&tz={{ trmnl.user.utc_offset }}`
+   - Replaces `{{ theme }}` with user's selection: `wisdom`
+   - Final URL: `https://api.trmnl.us/kfp/v1/quote?theme=wisdom&tz=-18000`
 
-3. **TRMNL polls the theme-specific file**:
+3. **TRMNL polls the gateway endpoint**:
    - Every 24 hours (configurable)
-   - GitHub Pages serves the pre-generated static file
+   - `trmnl-proxy-gateway` returns the daily quote for the selected theme
    - User sees only quotes from their selected theme
 
 ### Maintenance Flow:
@@ -238,7 +237,7 @@ python3 generate_random_quote.py humor
 cat api/random-quote-humor.json
 
 # Test in browser (after pushing to GitHub)
-open https://hossain-khan.github.io/trmnl-kung-fu-panda-quotes/api/random-quote-wisdom.json
+open "https://api.trmnl.us/kfp/v1/quote?theme=wisdom"
 ```
 
 ---
@@ -251,8 +250,8 @@ Before deploying:
 - [ ] Commit and push to GitHub
 - [ ] Wait 30-60 seconds for GitHub Pages to update
 - [ ] Test each endpoint URL in browser:
-  - `https://hossain-khan.github.io/trmnl-kung-fu-panda-quotes/api/random-quote-all.json`
-  - `https://hossain-khan.github.io/trmnl-kung-fu-panda-quotes/api/random-quote-wisdom.json`
+  - `https://api.trmnl.us/kfp/v1/quote?theme=all`
+  - `https://api.trmnl.us/kfp/v1/quote?theme=wisdom`
   - etc.
 - [ ] Configure plugin in TRMNL with different themes
 - [ ] Verify correct quotes appear for each theme
